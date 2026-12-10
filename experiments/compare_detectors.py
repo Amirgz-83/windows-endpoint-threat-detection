@@ -12,7 +12,6 @@ from wetd.detector import BaselineDetector
 from wetd.replay import replay_directory
 from wetd.rule_loader import load_rules
 
-
 ROOT = Path(__file__).resolve().parents[1]
 
 FIXTURE_DIRECTORY = ROOT / "tests" / "fixtures"
