@@ -221,3 +221,31 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# WETD - Private endpoint telemetry
+/data/raw/
+/logs/
+/results/private/
+/data/sanitized_samples/*
+
+# Windows event log exports
+*.evtx
+*.etl
+*.dmp
+*.pcap
+*.pcapng
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+/configs/local.*
+
+# Local IDE configuration
+/.vscode/
+
+# Python virtual environment
+/.venv/
+
+# Temporary experimental artifacts
+*.tmp
+*.bak

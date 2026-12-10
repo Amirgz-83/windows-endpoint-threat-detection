@@ -1,0 +1,26 @@
+[project]
+name = "wetd"
+version = "0.1.0"
+description = "Experimental Windows endpoint threat detection"
+readme = "README.md"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra --strict-markers"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.coverage.run]
+source = ["wetd"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
