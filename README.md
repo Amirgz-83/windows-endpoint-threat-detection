@@ -58,7 +58,17 @@ The project is currently under development. Experimental results and performance
 This project is intended exclusively for defensive cybersecurity research and educational purposes. Experiments will use authorized, controlled, and non-destructive scenarios.
 
 Sensitive endpoint telemetry and personally identifiable information will not be included in the public repository.
+## Academic Documentation
 
+The accompanying academic documentation is maintained in a dedicated research archive, providing access to the research proposal, literature review, experimental methodology, evaluation evidence, and final research report.
+
+[Academic Research Archive — Google Drive](https://drive.google.com/drive/folders/1vcCu7sao8M2fW5ifkm5WlCWDy2no5Z76?usp=sharing)
+
+### Research Protocol
+
+- [Research Proposal and Experimental Protocol](docs/research_proposal.md)
+
+The GitHub repository serves as the technical and reproducibility archive, while Google Drive serves as the academic documentation archive.
 ## License
 
 This project is licensed under the MIT License.
