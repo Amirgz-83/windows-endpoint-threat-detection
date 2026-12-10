@@ -1,0 +1,13 @@
+schema_version: 1
+
+correlation:
+  rule_id: WETD-C001
+  name: Multi-Indicator Behavioral Correlation
+  severity: medium
+  window_seconds: 30
+  minimum_distinct_indicators: 2
+
+  indicator_ids:
+    - WETD-001
+    - WETD-002
+    - WETD-003
