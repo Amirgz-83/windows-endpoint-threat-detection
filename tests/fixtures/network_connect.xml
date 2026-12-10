@@ -1,0 +1,21 @@
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+        <Provider Name="Microsoft-Windows-Sysmon" />
+        <EventID>3</EventID>
+        <Version>5</Version>
+        <EventRecordID>1002</EventRecordID>
+        <Computer>WETD-LAB</Computer>
+    </System>
+    <EventData>
+        <Data Name="UtcTime">2026-01-01 12:00:02.000</Data>
+        <Data Name="ProcessGuid">{11111111-2222-3333-4444-555555555555}</Data>
+        <Data Name="ProcessId">4200</Data>
+        <Data Name="Image">C:\WETD-Lab\lab_application.exe</Data>
+        <Data Name="Protocol">tcp</Data>
+        <Data Name="Initiated">true</Data>
+        <Data Name="SourceIp">127.0.0.1</Data>
+        <Data Name="SourcePort">50000</Data>
+        <Data Name="DestinationIp">127.0.0.1</Data>
+        <Data Name="DestinationPort">8080</Data>
+    </EventData>
+</Event>

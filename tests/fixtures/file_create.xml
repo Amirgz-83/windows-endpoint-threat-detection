@@ -1,0 +1,17 @@
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+        <Provider Name="Microsoft-Windows-Sysmon" />
+        <EventID>11</EventID>
+        <Version>2</Version>
+        <EventRecordID>1003</EventRecordID>
+        <Computer>WETD-LAB</Computer>
+    </System>
+    <EventData>
+        <Data Name="UtcTime">2026-01-01 12:00:04.000</Data>
+        <Data Name="ProcessGuid">{11111111-2222-3333-4444-555555555555}</Data>
+        <Data Name="ProcessId">4200</Data>
+        <Data Name="Image">C:\WETD-Lab\lab_application.exe</Data>
+        <Data Name="TargetFilename">C:\WETD-Lab\output.txt</Data>
+        <Data Name="CreationUtcTime">2026-01-01 12:00:04.000</Data>
+    </EventData>
+</Event>
