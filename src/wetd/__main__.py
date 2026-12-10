@@ -7,8 +7,10 @@ from pathlib import Path
 
 from wetd import __version__
 from wetd.collector import collect_events
+from wetd.detector import BaselineDetector
 from wetd.exceptions import WETDError
 from wetd.replay import replay_directory
+from wetd.rule_loader import load_rules
 
 
 def main() -> int:
@@ -50,19 +52,55 @@ def main() -> int:
         default=1000,
     )
 
+    detect_parser = commands.add_parser(
+        "detect",
+        help="Run baseline detection on offline telemetry",
+    )
+
+    detect_parser.add_argument(
+        "directory",
+        type=Path,
+    )
+
+    detect_parser.add_argument(
+        "--rules",
+        type=Path,
+        default=Path("rules/baseline_rules.yaml"),
+    )
+
     args = parser.parse_args()
 
     try:
         if args.command == "replay":
             result = replay_directory(args.directory)
-        else:
+            output = result.summary()
+
+        elif args.command == "collect":
             result = collect_events(args.max_events)
+            output = result.summary()
+
+        else:
+            result = replay_directory(args.directory)
+            rules = load_rules(args.rules)
+            detector = BaselineDetector(rules)
+            alerts = detector.detect(result.events)
+
+            output = {
+                "detection_method": "single_event",
+                "collection": result.summary(),
+                "rules_loaded": len(rules),
+                "alerts_generated": len(alerts),
+                "alerts": [
+                    alert.to_dict()
+                    for alert in alerts
+                ],
+            }
 
     except (WETDError, ValueError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 1
 
-    print(json.dumps(result.summary(), indent=4))
+    print(json.dumps(output, indent=4))
 
     return 0
 

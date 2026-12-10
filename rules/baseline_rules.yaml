@@ -1,0 +1,46 @@
+schema_version: 1
+
+rules:
+  - id: WETD-001
+    name: Command Interpreter Execution
+    description: Detect execution of selected Windows command interpreters.
+    event_id: 1
+    severity: low
+    conditions:
+      - field: Image
+        operator: endswith_any
+        values:
+          - '\powershell.exe'
+          - '\pwsh.exe'
+          - '\cmd.exe'
+
+  - id: WETD-002
+    name: Laboratory Network Connection
+    description: Detect connections to a designated laboratory port.
+    event_id: 3
+    severity: low
+    conditions:
+      - field: DestinationIp
+        operator: equals
+        values:
+          - "127.0.0.1"
+      - field: DestinationPort
+        operator: equals
+        values:
+          - "8080"
+
+  - id: WETD-003
+    name: Laboratory Executable File Creation
+    description: Detect executable file creation in the research directory.
+    event_id: 11
+    severity: low
+    conditions:
+      - field: TargetFilename
+        operator: startswith
+        values:
+          - 'C:\WETD-Lab\'
+      - field: TargetFilename
+        operator: endswith_any
+        values:
+          - ".exe"
+          - ".dll"

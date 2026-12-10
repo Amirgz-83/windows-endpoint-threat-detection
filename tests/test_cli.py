@@ -114,3 +114,32 @@ def test_cli_invalid_collection_limit(monkeypatch, capsys):
 
     assert main() == 1
     assert "Error:" in capsys.readouterr().err
+
+def test_cli_baseline_detection(monkeypatch, capsys):
+    """Verify baseline detection through the CLI."""
+    rule_path = (
+        FIXTURES.parent.parent
+        / "rules"
+        / "baseline_rules.yaml"
+    )
+
+    monkeypatch.setattr(
+        "sys.argv",
+        [
+            "wetd",
+            "detect",
+            str(FIXTURES),
+            "--rules",
+            str(rule_path),
+        ],
+    )
+
+    assert main() == 0
+
+    output = json.loads(capsys.readouterr().out)
+
+    assert output["detection_method"] == "single_event"
+    assert output["rules_loaded"] == 3
+    assert output["alerts_generated"] == 1
+    assert output["alerts"][0]["rule_id"] == "WETD-002"
+    assert output["collection"]["accepted"] == 3
