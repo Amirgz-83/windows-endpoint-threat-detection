@@ -15,3 +15,5 @@ class UnsupportedEventError(EventParseError):
 
 class EventValidationError(EventParseError):
     """Raised when required event data is invalid."""
+class CollectionError(WETDError):
+    """Raised when endpoint telemetry cannot be collected."""
