@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+    Project: Windows Endpoint Threat Detection (WETD)
+    Configuration version: 0.1.0
+    Target Sysmon version: 15.3
+    Configuration schema: 4.91
+
+    Purpose:
+        Collect consistent endpoint telemetry for controlled
+        behavioral threat detection experiments.
+
+    Intended for authorized laboratory environments only.
+    Not intended as a production monitoring configuration.
+-->
+
+<Sysmon schemaversion="4.91">
+
+    <HashAlgorithms>SHA256</HashAlgorithms>
+    <DnsLookup>false</DnsLookup>
+
+    <EventFiltering>
+
+        <!-- Primary research telemetry -->
+
+        <!-- Event ID 1: Process creation -->
+        <ProcessCreate onmatch="exclude" />
+
+        <!-- Event ID 3: Network connections -->
+        <NetworkConnect onmatch="exclude" />
+
+        <!-- Event ID 11: File creation -->
+        <FileCreate onmatch="exclude" />
+
+        <!-- Non-primary telemetry excluded from study -->
+
+        <FileCreateTime onmatch="include" />
+        <ProcessTerminate onmatch="include" />
+        <DriverLoad onmatch="include" />
+        <ImageLoad onmatch="include" />
+        <CreateRemoteThread onmatch="include" />
+        <RawAccessRead onmatch="include" />
+        <ProcessAccess onmatch="include" />
+        <RegistryEvent onmatch="include" />
+        <FileCreateStreamHash onmatch="include" />
+        <PipeEvent onmatch="include" />
+        <WmiEvent onmatch="include" />
+        <DnsQuery onmatch="include" />
+        <FileDelete onmatch="include" />
+        <ClipboardChange onmatch="include" />
+        <ProcessTampering onmatch="include" />
+        <FileDeleteDetected onmatch="include" />
+        <FileExecutableDetected onmatch="include" />
+
+    </EventFiltering>
+
+</Sysmon>
