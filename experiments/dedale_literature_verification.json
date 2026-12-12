@@ -1,0 +1,152 @@
+{
+    "schema_version": 1,
+    "project": "WETD",
+    "record_type": "academic_literature_verification",
+    "record_id": "WETD-LIT-VERIFY-001",
+    "protocol_id": "WETD-EXP-002",
+    "review_document": "experiments/dedale_literature_review.md",
+    "verification_date": "2026-12-13",
+    "review_type": "targeted_narrative_review",
+    "references": [
+        {
+            "reference_id": "REF-01",
+            "title": "HOLMES: Real-Time APT Detection through Correlation of Suspicious Information Flows",
+            "publication_year": 2019,
+            "publication": "IEEE Symposium on Security and Privacy",
+            "doi": "10.1109/SP.2019.00026",
+            "source": "https://researchconnect.stonybrook.edu/en/publications/holmes-real-time-apt-detection-through-correlation-of-suspicious-/",
+            "verification_scope": "bibliographic_record_and_abstract",
+            "relevance": "behavioral correlation and contextual security evidence",
+            "bibliographic_identity_verified": true
+        },
+        {
+            "reference_id": "REF-02",
+            "title": "ATLAS: A Sequence-based Learning Approach for Attack Investigation",
+            "publication_year": 2021,
+            "publication": "30th USENIX Security Symposium",
+            "source": "https://www.usenix.org/conference/usenixsecurity21/presentation/alsaheel",
+            "verification_scope": "publisher_record_and_abstract",
+            "relevance": "sequence-based attack investigation",
+            "bibliographic_identity_verified": true
+        },
+        {
+            "reference_id": "REF-03",
+            "title": "Dos and Don'ts of Machine Learning in Computer Security",
+            "publication_year": 2022,
+            "publication": "31st USENIX Security Symposium",
+            "source": "https://www.usenix.org/conference/usenixsecurity22/presentation/arp",
+            "verification_scope": "publisher_record_and_abstract",
+            "relevance": "experimental methodology and evaluation bias",
+            "bibliographic_identity_verified": true
+        },
+        {
+            "reference_id": "REF-04",
+            "title": "KAIROS: Practical Intrusion Detection and Investigation using Whole-system Provenance",
+            "publication_year": 2024,
+            "publication": "IEEE Symposium on Security and Privacy",
+            "doi": "10.1109/SP54263.2024.00005",
+            "source": "https://par.nsf.gov/biblio/10578703",
+            "verification_scope": "bibliographic_record_and_abstract",
+            "relevance": "provenance-based detection and computational evaluation",
+            "bibliographic_identity_verified": true
+        },
+        {
+            "reference_id": "REF-05",
+            "title": "Sometimes Simpler is Better: A Comprehensive Analysis of State-of-the-Art Provenance-Based Intrusion Detection Systems",
+            "publication_year": 2025,
+            "publication": "34th USENIX Security Symposium",
+            "source": "https://www.usenix.org/conference/usenixsecurity25/presentation/bilot",
+            "verification_scope": "publisher_record_and_abstract",
+            "relevance": "comparative complexity and detection effectiveness",
+            "bibliographic_identity_verified": true
+        },
+        {
+            "reference_id": "REF-06",
+            "title": "Get Out of DEDALE with RESCOUSSE: A New Dataset and Testbed for Evaluating the Detection of APT Attacks Among Network and System Logs",
+            "conference_year": 2025,
+            "publication_year": 2026,
+            "publication": "Computer Security: ESORICS 2025 International Workshops",
+            "doi": "10.1007/978-3-032-16092-8_1",
+            "source": "https://link.springer.com/book/10.1007/978-3-032-16092-8",
+            "verification_scope": "publisher_and_dataset_project_records",
+            "relevance": "dataset and experimental testbed",
+            "bibliographic_identity_verified": true
+        },
+        {
+            "reference_id": "REF-07",
+            "title": "DEDALE: Dataset for Evaluating Detection of APT among Logs and Events",
+            "publication_year": 2026,
+            "publication": "Recherche Data Gouv",
+            "doi": "10.57745/Y5JLDG",
+            "source": "https://doi.org/10.57745/Y5JLDG",
+            "verification_scope": "repository_metadata",
+            "relevance": "public experimental telemetry and dataset provenance",
+            "bibliographic_identity_verified": true
+        },
+        {
+            "reference_id": "REF-08",
+            "title": "Inria PIRAT Annual Activity Report 2025",
+            "report_year": 2025,
+            "source": "https://radar.inria.fr/report/2025/pirat/index.html",
+            "verification_scope": "relevant_dataset_description",
+            "relevance": "documented temporal evaluation periods",
+            "source_identity_verified": true,
+            "verified_dataset_periods": {
+                "initial_benign_days": 14,
+                "attack_period_days": 8,
+                "final_attack_free_days": 6
+            }
+        },
+        {
+            "reference_id": "REF-09",
+            "title": "Sysmon - Windows Sysinternals",
+            "source": "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon",
+            "verification_scope": "official_technical_documentation",
+            "relevance": "Sysmon Event ID 1 and Event ID 11 semantics",
+            "source_identity_verified": true
+        },
+        {
+            "reference_id": "REF-10",
+            "title": "Command and Scripting Interpreter",
+            "technique_id": "T1059",
+            "source": "https://attack.mitre.org/techniques/T1059/",
+            "verification_scope": "official_technique_documentation",
+            "relevance": "behavioral indicator motivation",
+            "source_identity_verified": true
+        },
+        {
+            "reference_id": "REF-11",
+            "title": "Sigma Correlation Rules Specification",
+            "source": "https://sigmahq.io/sigma-specification/specification/sigma-correlation-rules-specification.html",
+            "verification_scope": "official_technical_specification",
+            "relevance": "temporal event correlation concepts",
+            "source_identity_verified": true
+        }
+    ],
+    "methodological_conclusions": {
+        "behavioral_correlation_has_prior_research": true,
+        "controlled_baseline_comparison_is_motivated": true,
+        "computational_efficiency_evaluation_is_motivated": true,
+        "temporal_negative_control_has_documented_basis": true,
+        "negative_units_individually_verified_as_benign": false,
+        "operational_population_representativeness_established": false,
+        "algorithmic_novelty_established": false,
+        "direct_comparability_with_prior_reported_metrics_established": false
+    },
+    "review_limitations": {
+        "systematic_literature_review": false,
+        "exhaustive_literature_search": false,
+        "all_academic_full_texts_reviewed": false,
+        "independent_academic_peer_review_completed": false,
+        "official_dataset_download_page_reverified": false
+    },
+    "research_integrity": {
+        "research_rules_modified": false,
+        "experimental_parameters_modified": false,
+        "held_out_detector_results_observed": false,
+        "held_out_detection_executed": false,
+        "configuration_frozen": false,
+        "approved_for_final_evaluation": false
+    },
+    "verification_status": "targeted_reference_verification_completed"
+}
