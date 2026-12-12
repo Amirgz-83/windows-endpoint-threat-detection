@@ -1,0 +1,493 @@
+{
+    "schema_version": 1,
+    "protocol_id": "WETD-EXP-002",
+    "matrix_id": "WETD-MATRIX-001",
+    "distinct_detection_configurations": 55,
+    "configurations_by_experiment": {
+        "EXP-01": 1,
+        "EXP-02": 4,
+        "EXP-03": 50
+    },
+    "primary_window_seconds": 30,
+    "temporal_windows": [
+        5,
+        15,
+        30,
+        60,
+        120
+    ],
+    "loss_percentages": [
+        0,
+        5,
+        10,
+        20,
+        30,
+        50
+    ],
+    "random_seeds": [
+        42,
+        73,
+        101,
+        137,
+        211,
+        307,
+        401,
+        503,
+        601,
+        701
+    ],
+    "primary_predictions_reused_for_30_second_window": true,
+    "primary_predictions_reused_for_zero_loss": true,
+    "ground_truth_profiles_require_new_detection": false,
+    "stratification_requires_new_detection": false,
+    "benchmark_paired_repetitions": 10,
+    "benchmark_worker_processes": 20,
+    "matrix_sha256": "311b38f0b4acb8c178df4839a59c7990c731dbea00fa286e959633056ce34742",
+    "protocol_sha256": "79ec66cc8a7b0950506a1851676a03eaf9796dbe7900660f75c085dbcaedaea8",
+    "configurations": [
+        {
+            "configuration_id": "EXP-01-W030-L000",
+            "experiment": "EXP-01",
+            "window_seconds": 30,
+            "loss_percentage": 0,
+            "seed": null,
+            "paired_detectors_required": true
+        },
+        {
+            "configuration_id": "EXP-02-W005-L000",
+            "experiment": "EXP-02",
+            "window_seconds": 5,
+            "loss_percentage": 0,
+            "seed": null,
+            "paired_detectors_required": true
+        },
+        {
+            "configuration_id": "EXP-02-W015-L000",
+            "experiment": "EXP-02",
+            "window_seconds": 15,
+            "loss_percentage": 0,
+            "seed": null,
+            "paired_detectors_required": true
+        },
+        {
+            "configuration_id": "EXP-02-W060-L000",
+            "experiment": "EXP-02",
+            "window_seconds": 60,
+            "loss_percentage": 0,
+            "seed": null,
+            "paired_detectors_required": true
+        },
+        {
+            "configuration_id": "EXP-02-W120-L000",
+            "experiment": "EXP-02",
+            "window_seconds": 120,
+            "loss_percentage": 0,
+            "seed": null,
+            "paired_detectors_required": true
+        },
+        {
+            "configuration_id": "EXP-03-W030-L005-S042",
+            "experiment": "EXP-03",
+            "window_seconds": 30,
+            "loss_percentage": 5,
+            "seed": 42,
+            "paired_detectors_required": true
+        },
+        {
+            "configuration_id": "EXP-03-W030-L005-S073",
+            "experiment": "EXP-03",
+            "window_seconds": 30,
+            "loss_percentage": 5,
+            "seed": 73,
+            "paired_detectors_required": true
+        },
+        {
+            "configuration_id": "EXP-03-W030-L005-S101",
+            "experiment": "EXP-03",
+            "window_seconds": 30,
+            "loss_percentage": 5,
+            "seed": 101,
+            "paired_detectors_required": true
+        },
+        {
+            "configuration_id": "EXP-03-W030-L005-S137",
+            "experiment": "EXP-03",
+            "window_seconds": 30,
+            "loss_percentage": 5,
+            "seed": 137,
+            "paired_detectors_required": true
+        },
+        {
+            "configuration_id": "EXP-03-W030-L005-S211",
+            "experiment": "EXP-03",
+            "window_seconds": 30,
+            "loss_percentage": 5,
+            "seed": 211,
+            "paired_detectors_required": true
+        },
+        {
+            "configuration_id": "EXP-03-W030-L005-S307",
+            "experiment": "EXP-03",
+            "window_seconds": 30,
+            "loss_percentage": 5,
+            "seed": 307,
+            "paired_detectors_required": true
+        },
+        {
+            "configuration_id": "EXP-03-W030-L005-S401",
+            "experiment": "EXP-03",
+            "window_seconds": 30,
+            "loss_percentage": 5,
+            "seed": 401,
+            "paired_detectors_required": true
+        },
+        {
+            "configuration_id": "EXP-03-W030-L005-S503",
+            "experiment": "EXP-03",
+            "window_seconds": 30,
+            "loss_percentage": 5,
+            "seed": 503,
+            "paired_detectors_required": true
+        },
+        {
+            "configuration_id": "EXP-03-W030-L005-S601",
+            "experiment": "EXP-03",
+            "window_seconds": 30,
+            "loss_percentage": 5,
+            "seed": 601,
+            "paired_detectors_required": true
+        },
+        {
+            "configuration_id": "EXP-03-W030-L005-S701",
+            "experiment": "EXP-03",
+            "window_seconds": 30,
+            "loss_percentage": 5,
+            "seed": 701,
+            "paired_detectors_required": true
+        },
+        {
+            "configuration_id": "EXP-03-W030-L010-S042",
+            "experiment": "EXP-03",
+            "window_seconds": 30,
+            "loss_percentage": 10,
+            "seed": 42,
+            "paired_detectors_required": true
+        },
+        {
+            "configuration_id": "EXP-03-W030-L010-S073",
+            "experiment": "EXP-03",
+            "window_seconds": 30,
+            "loss_percentage": 10,
+            "seed": 73,
+            "paired_detectors_required": true
+        },
+        {
+            "configuration_id": "EXP-03-W030-L010-S101",
+            "experiment": "EXP-03",
+            "window_seconds": 30,
+            "loss_percentage": 10,
+            "seed": 101,
+            "paired_detectors_required": true
+        },
+        {
+            "configuration_id": "EXP-03-W030-L010-S137",
+            "experiment": "EXP-03",
+            "window_seconds": 30,
+            "loss_percentage": 10,
+            "seed": 137,
+            "paired_detectors_required": true
+        },
+        {
+            "configuration_id": "EXP-03-W030-L010-S211",
+            "experiment": "EXP-03",
+            "window_seconds": 30,
+            "loss_percentage": 10,
+            "seed": 211,
+            "paired_detectors_required": true
+        },
+        {
+            "configuration_id": "EXP-03-W030-L010-S307",
+            "experiment": "EXP-03",
+            "window_seconds": 30,
+            "loss_percentage": 10,
+            "seed": 307,
+            "paired_detectors_required": true
+        },
+        {
+            "configuration_id": "EXP-03-W030-L010-S401",
+            "experiment": "EXP-03",
+            "window_seconds": 30,
+            "loss_percentage": 10,
+            "seed": 401,
+            "paired_detectors_required": true
+        },
+        {
+            "configuration_id": "EXP-03-W030-L010-S503",
+            "experiment": "EXP-03",
+            "window_seconds": 30,
+            "loss_percentage": 10,
+            "seed": 503,
+            "paired_detectors_required": true
+        },
+        {
+            "configuration_id": "EXP-03-W030-L010-S601",
+            "experiment": "EXP-03",
+            "window_seconds": 30,
+            "loss_percentage": 10,
+            "seed": 601,
+            "paired_detectors_required": true
+        },
+        {
+            "configuration_id": "EXP-03-W030-L010-S701",
+            "experiment": "EXP-03",
+            "window_seconds": 30,
+            "loss_percentage": 10,
+            "seed": 701,
+            "paired_detectors_required": true
+        },
+        {
+            "configuration_id": "EXP-03-W030-L020-S042",
+            "experiment": "EXP-03",
+            "window_seconds": 30,
+            "loss_percentage": 20,
+            "seed": 42,
+            "paired_detectors_required": true
+        },
+        {
+            "configuration_id": "EXP-03-W030-L020-S073",
+            "experiment": "EXP-03",
+            "window_seconds": 30,
+            "loss_percentage": 20,
+            "seed": 73,
+            "paired_detectors_required": true
+        },
+        {
+            "configuration_id": "EXP-03-W030-L020-S101",
+            "experiment": "EXP-03",
+            "window_seconds": 30,
+            "loss_percentage": 20,
+            "seed": 101,
+            "paired_detectors_required": true
+        },
+        {
+            "configuration_id": "EXP-03-W030-L020-S137",
+            "experiment": "EXP-03",
+            "window_seconds": 30,
+            "loss_percentage": 20,
+            "seed": 137,
+            "paired_detectors_required": true
+        },
+        {
+            "configuration_id": "EXP-03-W030-L020-S211",
+            "experiment": "EXP-03",
+            "window_seconds": 30,
+            "loss_percentage": 20,
+            "seed": 211,
+            "paired_detectors_required": true
+        },
+        {
+            "configuration_id": "EXP-03-W030-L020-S307",
+            "experiment": "EXP-03",
+            "window_seconds": 30,
+            "loss_percentage": 20,
+            "seed": 307,
+            "paired_detectors_required": true
+        },
+        {
+            "configuration_id": "EXP-03-W030-L020-S401",
+            "experiment": "EXP-03",
+            "window_seconds": 30,
+            "loss_percentage": 20,
+            "seed": 401,
+            "paired_detectors_required": true
+        },
+        {
+            "configuration_id": "EXP-03-W030-L020-S503",
+            "experiment": "EXP-03",
+            "window_seconds": 30,
+            "loss_percentage": 20,
+            "seed": 503,
+            "paired_detectors_required": true
+        },
+        {
+            "configuration_id": "EXP-03-W030-L020-S601",
+            "experiment": "EXP-03",
+            "window_seconds": 30,
+            "loss_percentage": 20,
+            "seed": 601,
+            "paired_detectors_required": true
+        },
+        {
+            "configuration_id": "EXP-03-W030-L020-S701",
+            "experiment": "EXP-03",
+            "window_seconds": 30,
+            "loss_percentage": 20,
+            "seed": 701,
+            "paired_detectors_required": true
+        },
+        {
+            "configuration_id": "EXP-03-W030-L030-S042",
+            "experiment": "EXP-03",
+            "window_seconds": 30,
+            "loss_percentage": 30,
+            "seed": 42,
+            "paired_detectors_required": true
+        },
+        {
+            "configuration_id": "EXP-03-W030-L030-S073",
+            "experiment": "EXP-03",
+            "window_seconds": 30,
+            "loss_percentage": 30,
+            "seed": 73,
+            "paired_detectors_required": true
+        },
+        {
+            "configuration_id": "EXP-03-W030-L030-S101",
+            "experiment": "EXP-03",
+            "window_seconds": 30,
+            "loss_percentage": 30,
+            "seed": 101,
+            "paired_detectors_required": true
+        },
+        {
+            "configuration_id": "EXP-03-W030-L030-S137",
+            "experiment": "EXP-03",
+            "window_seconds": 30,
+            "loss_percentage": 30,
+            "seed": 137,
+            "paired_detectors_required": true
+        },
+        {
+            "configuration_id": "EXP-03-W030-L030-S211",
+            "experiment": "EXP-03",
+            "window_seconds": 30,
+            "loss_percentage": 30,
+            "seed": 211,
+            "paired_detectors_required": true
+        },
+        {
+            "configuration_id": "EXP-03-W030-L030-S307",
+            "experiment": "EXP-03",
+            "window_seconds": 30,
+            "loss_percentage": 30,
+            "seed": 307,
+            "paired_detectors_required": true
+        },
+        {
+            "configuration_id": "EXP-03-W030-L030-S401",
+            "experiment": "EXP-03",
+            "window_seconds": 30,
+            "loss_percentage": 30,
+            "seed": 401,
+            "paired_detectors_required": true
+        },
+        {
+            "configuration_id": "EXP-03-W030-L030-S503",
+            "experiment": "EXP-03",
+            "window_seconds": 30,
+            "loss_percentage": 30,
+            "seed": 503,
+            "paired_detectors_required": true
+        },
+        {
+            "configuration_id": "EXP-03-W030-L030-S601",
+            "experiment": "EXP-03",
+            "window_seconds": 30,
+            "loss_percentage": 30,
+            "seed": 601,
+            "paired_detectors_required": true
+        },
+        {
+            "configuration_id": "EXP-03-W030-L030-S701",
+            "experiment": "EXP-03",
+            "window_seconds": 30,
+            "loss_percentage": 30,
+            "seed": 701,
+            "paired_detectors_required": true
+        },
+        {
+            "configuration_id": "EXP-03-W030-L050-S042",
+            "experiment": "EXP-03",
+            "window_seconds": 30,
+            "loss_percentage": 50,
+            "seed": 42,
+            "paired_detectors_required": true
+        },
+        {
+            "configuration_id": "EXP-03-W030-L050-S073",
+            "experiment": "EXP-03",
+            "window_seconds": 30,
+            "loss_percentage": 50,
+            "seed": 73,
+            "paired_detectors_required": true
+        },
+        {
+            "configuration_id": "EXP-03-W030-L050-S101",
+            "experiment": "EXP-03",
+            "window_seconds": 30,
+            "loss_percentage": 50,
+            "seed": 101,
+            "paired_detectors_required": true
+        },
+        {
+            "configuration_id": "EXP-03-W030-L050-S137",
+            "experiment": "EXP-03",
+            "window_seconds": 30,
+            "loss_percentage": 50,
+            "seed": 137,
+            "paired_detectors_required": true
+        },
+        {
+            "configuration_id": "EXP-03-W030-L050-S211",
+            "experiment": "EXP-03",
+            "window_seconds": 30,
+            "loss_percentage": 50,
+            "seed": 211,
+            "paired_detectors_required": true
+        },
+        {
+            "configuration_id": "EXP-03-W030-L050-S307",
+            "experiment": "EXP-03",
+            "window_seconds": 30,
+            "loss_percentage": 50,
+            "seed": 307,
+            "paired_detectors_required": true
+        },
+        {
+            "configuration_id": "EXP-03-W030-L050-S401",
+            "experiment": "EXP-03",
+            "window_seconds": 30,
+            "loss_percentage": 50,
+            "seed": 401,
+            "paired_detectors_required": true
+        },
+        {
+            "configuration_id": "EXP-03-W030-L050-S503",
+            "experiment": "EXP-03",
+            "window_seconds": 30,
+            "loss_percentage": 50,
+            "seed": 503,
+            "paired_detectors_required": true
+        },
+        {
+            "configuration_id": "EXP-03-W030-L050-S601",
+            "experiment": "EXP-03",
+            "window_seconds": 30,
+            "loss_percentage": 50,
+            "seed": 601,
+            "paired_detectors_required": true
+        },
+        {
+            "configuration_id": "EXP-03-W030-L050-S701",
+            "experiment": "EXP-03",
+            "window_seconds": 30,
+            "loss_percentage": 50,
+            "seed": 701,
+            "paired_detectors_required": true
+        }
+    ],
+    "held_out_telemetry_loaded": false,
+    "held_out_detection_executed": false,
+    "configuration_frozen": false,
+    "approved_for_final_evaluation": false
+}
