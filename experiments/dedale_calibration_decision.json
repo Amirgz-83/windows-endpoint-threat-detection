@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "project": "WETD",
+  "decision_id": "WETD-CAL-001",
+  "protocol_id": "WETD-EXP-002",
+  "ruleset_id": "WETD-RULESET-002",
+  "pilot_experiment_id": "WETD-PILOT-001",
+  "pilot_evidence_sha256": "cd1b7ad9fd752b0ed87ef15fe65eb073671f11830e25b0e2944f09fd9edac248",
+  "pilot_runner_sha256": "c638e7de7fa274a5f67184d25d9c2bf109e9020c9458b07e80190f60384e4e75",
+  "decision": "retain_initial_ruleset_without_modification",
+  "decision_date": "2026-12-12",
+  "pilot_observations": {
+    "unique_events": 14087,
+    "observed_process_hours": 286,
+    "baseline_alerts": 948,
+    "correlation_alerts": 0,
+    "baseline_positive_units": 55,
+    "correlation_positive_units": 0,
+    "both_indicator_families_units": 0,
+    "process_indicator_only_units": 14,
+    "file_indicator_only_units": 41,
+    "no_indicator_units": 231,
+    "alert_volume_reduction_percent": 100.0,
+    "baseline_unit_alert_rate_percent": 19.230769230769234,
+    "correlation_unit_alert_rate_percent": 0.0
+  },
+  "retained_configuration": {
+    "rules_sha256": "4443ee9776a0500fc923e1db573bb903bee7d095b27cd56c54678f898aeae170",
+    "correlation_sha256": "ce29f405282020458076a635463eaf6f9b39a062104b602ba498d61361c7f158",
+    "primary_window_seconds": 30,
+    "minimum_distinct_indicators": 2
+  },
+  "interpretation": {
+    "both_baseline_rules_active": true,
+    "correlation_active_on_real_pilot": false,
+    "absence_of_indicator_cooccurrence_observed": true,
+    "window_expansion_can_resolve_observed_absence": false,
+    "alert_reduction_establishes_detection_superiority": false,
+    "positive_recall_calibration_available": false,
+    "pilot_alert_rate_is_verified_fpr": false,
+    "additional_detection_delay_measurable": false
+  },
+  "decision_rationale": [
+    "Both independently designed baseline indicator families matched real pilot telemetry.",
+    "No observed process-hour contained both indicator families.",
+    "The absence of correlation alerts is consistent with the predefined detection architecture.",
+    "The pilot provides no verified positive samples for recall-based optimization.",
+    "Changing rules solely to increase or decrease pilot alert volume lacks sufficient scientific justification.",
+    "The initial configuration is retained to preserve the controlled comparison."
+  ],
+  "limitations": [
+    "The pilot covers only one selected source hour.",
+    "Only two Windows hosts are represented.",
+    "Individual benign status is not independently verified.",
+    "The initial pilot runner was executed from a dirty working tree.",
+    "Pilot findings cannot establish held-out detection effectiveness.",
+    "Zero correlation recall remains a possible final experimental outcome."
+  ],
+  "research_integrity": {
+    "initial_pilot_evidence_preserved": true,
+    "rules_modified_after_pilot": false,
+    "correlation_configuration_modified_after_pilot": false,
+    "held_out_detection_results_observed": false,
+    "held_out_tuning_allowed": false,
+    "unfavorable_final_results_must_be_retained": true
+  },
+  "approval": {
+    "initial_pilot_completed": true,
+    "ruleset_retention_decided": true,
+    "clean_commit_pilot_reproduction_verified": false,
+    "literature_review_complete": false,
+    "configuration_frozen": false,
+    "approved_for_final_evaluation": false
+  }
+}
