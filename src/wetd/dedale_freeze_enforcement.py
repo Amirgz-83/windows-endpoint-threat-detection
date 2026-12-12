@@ -3,6 +3,10 @@
 from datetime import UTC, datetime
 from pathlib import Path
 
+from wetd.dedale_approval_evidence import (
+    verify_bound_approval_evidence,
+    verify_final_revision_report,
+)
 from wetd.dedale_experiment_freeze import (
     EXPECTED_PYTHON_VERSION,
     PREPARED_DIRECTORY,
@@ -330,6 +334,18 @@ def collect_freeze_inputs(
 
     approval = verify_research_approval(root)
 
+    approval_evidence = verify_bound_approval_evidence(
+        root,
+        approval["record"],
+    )
+
+    final_revision = verify_final_revision_report(
+        root=root,
+        approval_sha256=approval["sha256"],
+        git_commit=git_before.commit,
+        environment=environment,
+    )
+
     manifest = read_verified_document(
         root,
         "prepared_manifest",
@@ -350,7 +366,7 @@ def collect_freeze_inputs(
             "Execution environment changed"
         )
 
-    return {
+        return {
         "git_commit": git_before.commit,
         "git_dirty": False,
         "environment": environment,
@@ -360,6 +376,8 @@ def collect_freeze_inputs(
         "historical_preflight_sha256": PREFLIGHT_SHA256,
         "prepared_files": prepared_files,
         "research_approval_sha256": approval["sha256"],
+        "approval_evidence": approval_evidence,
+        "final_revision_verification": final_revision,
     }
 
 
