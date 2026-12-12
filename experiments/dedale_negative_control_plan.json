@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "project": "WETD",
+  "plan_id": "WETD-NEG-001",
+  "phase": "15.1",
+  "dataset": {
+    "name": "DEDALE",
+    "version": "3.0",
+    "doi": "10.57745/Y5JLDG",
+    "dataverse_file_id": 717892,
+    "archive_filename": "system_logs_winlogbeat.zip",
+    "archive_size_bytes": 27123250952,
+    "publisher_archive_md5": "7af54ba2977f7535d4c07beb6b1ec657"
+  },
+  "methodology": {
+    "sampling_strategy": "fixed_temporal_grid",
+    "random_sampling": false,
+    "selection_based_on_detection_results": false,
+    "prior_held_out_label_coverage_analysis": true,
+    "prior_positive_telemetry_validation": true,
+    "negative_control_detection_results_observed": false,
+    "negative_control_telemetry_inspected": false,
+    "negative_label_basis": "documented_attack_free_period",
+    "individual_process_benign_status_independently_verified": false,
+    "attack_period_unlabelled_events_automatically_negative": false,
+    "replacement_hours_allowed": false,
+    "empty_hours_reported": true,
+    "missing_hours_reported": true
+  },
+  "calibration_period": {
+    "start_date": "2024-12-23",
+    "end_date": "2025-01-05"
+  },
+  "attack_period": {
+    "start_date": "2025-01-06",
+    "end_date": "2025-01-13",
+    "validated_target_hours": 17,
+    "validated_unique_events": 180654
+  },
+  "negative_control_period": {
+    "start_date": "2025-01-14",
+    "end_date": "2025-01-19",
+    "timezone": "UTC",
+    "selected_days": [23, 24, 25, 26, 27, 28],
+    "selected_hours": [8, 11, 15],
+    "expected_source_files": 18,
+    "hour_selection_rationale": "Cover all six documented attack-free days using a fixed grid of hours present in the positive evaluation cohort."
+  },
+  "scope": {
+    "target_hosts": ["client1.breach.local", "client2.breach.local"],
+    "target_event_ids": [1, 11],
+    "provider": "Microsoft-Windows-Sysmon",
+    "channel": "Microsoft-Windows-Sysmon/Operational",
+    "deduplication_policy": "WETD-DEDUP-001",
+    "raw_data_modification_allowed": false
+  },
+  "evaluation_constraints": {
+    "identical_input_for_both_detectors": true,
+    "rule_tuning_on_held_out_data_allowed": false,
+    "independent_process_history_required_for_lifetime_claims": true,
+    "selected_hours_represent_full_dataset": false,
+    "population_precision_claim_allowed": false,
+    "independent_attack_campaigns_assumed": false,
+    "temporal_boundary_policy_finalized": false,
+    "final_evaluation_approved": false
+  },
+  "references": [
+    "https://dedale.inria.fr/",
+    "https://dedale.inria.fr/download.html",
+    "https://radar.inria.fr/report/2025/pirat/index.html",
+    "https://doi.org/10.57745/Y5JLDG",
+    "https://doi.org/10.1007/978-3-032-16092-8_1"
+  ]
+}
