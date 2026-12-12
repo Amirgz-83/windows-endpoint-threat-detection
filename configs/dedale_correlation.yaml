@@ -1,0 +1,12 @@
+schema_version: 1
+
+correlation:
+  rule_id: WETD-RC001
+  name: Interpreter and File Creation Temporal Correlation
+  severity: medium
+  window_seconds: 30
+  minimum_distinct_indicators: 2
+
+  indicator_ids:
+    - WETD-R001
+    - WETD-R002

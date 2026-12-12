@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "project": "WETD",
+  "ruleset_id": "WETD-RULESET-002",
+  "protocol_id": "WETD-EXP-002",
+  "status": "initial_candidate",
+  "design_date": "2026-12-12",
+  "design_objective": "Evaluate the incremental effect of lightweight temporal correlation over a shared rule-based endpoint detector.",
+  "rules_file": "rules/dedale_research_rules.yaml",
+  "correlation_file": "configs/dedale_correlation.yaml",
+  "design_principles": {
+    "source_informed": true,
+    "dataset_specific_attack_indicators_allowed": false,
+    "held_out_detection_result_tuning_allowed": false,
+    "identical_rules_for_both_methods": true,
+    "low_confidence_indicators": true,
+    "comprehensive_attack_detection_claim": false,
+    "novel_correlation_algorithm_claim": false
+  },
+  "telemetry_scope": {
+    "provider": "Microsoft-Windows-Sysmon",
+    "channel": "Microsoft-Windows-Sysmon/Operational",
+    "event_ids": [1, 11],
+    "network_telemetry_required": false
+  },
+  "rules": [
+    {
+      "rule_id": "WETD-R001",
+      "event_id": 1,
+      "behavior_family": "command_and_scripting_interpreter_execution",
+      "rationale": "Command and scripting interpreters are legitimate system utilities that may also support adversarial execution.",
+      "selection_method": "general_windows_behavior_and_external_security_documentation",
+      "references": [
+        "https://attack.mitre.org/techniques/T1059/",
+        "https://attack.mitre.org/techniques/T1059/001/",
+        "https://attack.mitre.org/techniques/T1059/003/",
+        "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon"
+      ],
+      "limitations": [
+        "Interpreter execution alone does not establish malicious intent.",
+        "The executable list is not exhaustive.",
+        "Renamed interpreters may not match.",
+        "Command content and execution intent are not classified."
+      ]
+    },
+    {
+      "rule_id": "WETD-R002",
+      "event_id": 11,
+      "behavior_family": "executable_or_script_file_creation",
+      "rationale": "Creation of executable and script files in selected temporary or user-associated locations is a potentially relevant endpoint behavioral signal.",
+      "selection_method": "general_windows_path_and_extension_heuristics",
+      "references": [
+        "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon",
+        "https://learn.microsoft.com/en-us/windows/security/operating-system-security/sysmon/read-tune-sysmon-events"
+      ],
+      "limitations": [
+        "Legitimate applications may create matching files.",
+        "Path matching does not verify effective write permissions.",
+        "File extensions do not establish executable content.",
+        "The selected paths and extensions are not exhaustive.",
+        "File creation alone does not establish execution or network transfer."
+      ]
+    }
+  ],
+  "correlation": {
+    "rule_id": "WETD-RC001",
+    "window_seconds": 30,
+    "minimum_distinct_indicators": 2,
+    "indicator_ids": ["WETD-R001", "WETD-R002"],
+    "grouping_fields": ["computer", "process_guid"],
+    "ordered_sequence_required": false,
+    "minimum_distinct_source_events": 2,
+    "cross_hour_correlation_allowed": false,
+    "maximum_alerts_per_unit": 1,
+    "references": [
+      "https://sigmahq.io/sigma-specification/specification/sigma-correlation-rules-specification.html"
+    ],
+    "limitations": [
+      "Correlation requires both indicator families.",
+      "Processes exhibiting only one indicator cannot satisfy the correlation rule.",
+      "Parent-child process correlation is not implemented.",
+      "Correlation cannot increase recall relative to the shared baseline under identical attribution.",
+      "The 30-second window is a predefined experimental setting, not an empirically established optimum."
+    ]
+  },
+  "calibration_policy": {
+    "allowed_cohort": "pilot",
+    "expected_source_files": 1,
+    "expected_unique_events": 14087,
+    "expected_evaluation_units": 286,
+    "positive_recall_calibration_available": false,
+    "held_out_ruleset_tuning_allowed": false,
+    "pilot_detection_results_observed": false,
+    "held_out_detection_results_observed": false,
+    "candidate_changes_require_documentation": true
+  },
+  "approval": {
+    "ruleset_loaded_successfully": false,
+    "synthetic_behavior_verified": false,
+    "single_event_correlation_excluded_by_design": true,
+    "pilot_calibration_completed": false,
+    "configuration_frozen": false,
+    "approved_for_final_evaluation": false
+  }
+}
