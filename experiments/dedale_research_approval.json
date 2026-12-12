@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "project": "WETD",
+  "record_type": "dedale_research_approval",
+  "approval_id": "WETD-APPROVAL-001",
+  "approval_date": "2026-12-13",
+  "approval_type": "internal_research_authorization",
+  "protocol_id": "WETD-EXP-002",
+  "protocol_sha256": "79ec66cc8a7b0950506a1851676a03eaf9796dbe7900660f75c085dbcaedaea8",
+  "matrix_sha256": "a5a9c4fcf82747e8d56ef1587684e21ce0a0fb1978b016076842e89fb9c431a0",
+  "evidence": {
+    "literature_fingerprints": {
+      "experiments/dedale_literature_review.md": "0b101ee25dd56f60ab1821c047d6cad6d6637343fa1e08487ee6596b95b2dab7",
+      "experiments/dedale_literature_verification.json": "096e8226fd076a80a489ace5a68bcbf2fc937298b67373e3c5ee0bbf749656cc"
+    },
+    "software_report_sha256": "9df8cd363ca7aa77ff97741650c1c561554d36a9720eb42a60b1589caf40546c",
+    "software_verified_git_commit": "b8d53ba7b00f8f735a57c05a98e564b04bf7123a",
+    "literature_review_scope": "targeted_narrative_review",
+    "independent_peer_review_completed": false
+  },
+  "authorized_scope": {
+    "dataset_id": "WETD-DEDALE-OPHU-V1",
+    "evaluation_unit": "observed_process_hour",
+    "held_out_units": 11755,
+    "held_out_events": 359599,
+    "strict_positive_units": 94,
+    "extended_positive_units": 131,
+    "assumed_negative_units": 5689,
+    "primary_correlation_window_seconds": 30,
+    "distinct_detection_configurations": 55,
+    "benchmark_paired_repetitions": 10,
+    "benchmark_worker_processes": 20,
+    "offline_replay_only": true,
+    "live_attack_execution_authorized": false,
+    "held_out_parameter_optimization_authorized": false
+  },
+  "accepted_methodological_limitations": {
+    "targeted_literature_review_only": true,
+    "all_academic_full_texts_reviewed": false,
+    "independent_academic_peer_review_completed": false,
+    "annotation_informed_attack_period_selection": true,
+    "individual_negative_labels_independently_verified": false,
+    "evaluation_units_statistically_independent": false,
+    "operational_population_representativeness_established": false,
+    "algorithmic_novelty_established": false,
+    "correlation_recall_may_be_zero": true
+  },
+  "research_integrity_commitments": {
+    "preserve_unfavorable_results": true,
+    "preserve_original_ground_truth": true,
+    "preserve_predefined_experimental_matrix": true,
+    "preserve_detection_rules": true,
+    "prevent_evidence_overwriting": true,
+    "report_methodological_limitations": true,
+    "separate_subsequent_exploratory_analysis": true
+  },
+  "execution_conditions": {
+    "final_revision_verification_required": true,
+    "clean_git_working_tree_required": true,
+    "prepared_dataset_integrity_required": true,
+    "configuration_freeze_required": true,
+    "freeze_fingerprint_required": true,
+    "primary_experiment_required_before_sensitivity": true,
+    "primary_experiment_required_before_benchmark": true
+  },
+  "literature_review_complete": true,
+  "runner_verification_complete": true,
+  "held_out_detection_executed": false,
+  "configuration_frozen": false,
+  "approved_for_final_evaluation": true,
+  "approval_status": "authorized_subject_to_final_revision_verification_and_freeze"
+}
