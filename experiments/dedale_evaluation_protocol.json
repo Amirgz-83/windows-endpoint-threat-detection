@@ -1,0 +1,249 @@
+{
+  "schema_version": 1,
+  "project": "WETD",
+  "protocol_id": "WETD-EXP-002",
+  "protocol_status": "draft",
+  "research_title": "Evaluating Lightweight Temporal Event Correlation for Windows Endpoint Threat Detection: A Controlled Empirical Study Using DEDALE",
+  "research_objective": "Measure the incremental effect of lightweight temporal event correlation on false-positive reduction, detection effectiveness, telemetry-loss robustness, and computational efficiency.",
+  "dataset": {
+    "name": "DEDALE",
+    "version": "3.0",
+    "doi": "10.57745/Y5JLDG",
+    "sampling_plan_id": "WETD-NEG-001",
+    "qualification_commit": "f9779d9",
+    "validated_source_files": 36,
+    "total_source_records": 23523215,
+    "unique_target_events": 373686,
+    "unique_process_groups": 11719,
+    "target_hosts": ["client1.breach.local", "client2.breach.local"],
+    "target_event_ids": [1, 11],
+    "cohorts": {
+      "pilot": {
+        "source_files": 1,
+        "unique_events": 14087,
+        "unique_process_groups": 286,
+        "role": "benign_calibration"
+      },
+      "attack_period": {
+        "source_files": 17,
+        "unique_events": 180654,
+        "unique_process_groups": 5909,
+        "role": "positive_evaluation_and_unknown_background"
+      },
+      "negative_control": {
+        "source_files": 18,
+        "unique_events": 178945,
+        "unique_process_groups": 5524,
+        "role": "assumed_negative_evaluation",
+        "planned_host_hours": 36,
+        "host_hours_with_target_events": 30
+      }
+    },
+    "qualification_evidence": {
+      "positive_validation_sha256": "03b623e9f31ac21ef2d2d493a6432a2393c571c193bc4de149fc9aecbb338dc7",
+      "negative_validation_sha256": "6f64ebc675aaea1904db54fe1de39b3f0717b67006e846aec989f10dc82224b4",
+      "cohort_isolation_sha256": "63c2ebebc119c941f1850594f156c46f9e7475a6e802f9590cd30bebc0718494",
+      "shared_event_identities": 0,
+      "shared_process_groups": 0
+    }
+  },
+  "evaluation_unit": {
+    "name": "observed_process_hour",
+    "abbreviation": "OPHU",
+    "identity_fields": [
+      "cohort",
+      "computer",
+      "process_guid",
+      "source_hour_utc"
+    ],
+    "nonempty_telemetry_required": true,
+    "complete_process_lifetime_assumed": false,
+    "statistical_independence_assumed": false,
+    "interval_convention": "start_inclusive_end_exclusive",
+    "cross_hour_correlation_allowed": false,
+    "reset_detector_state_between_source_hours": true,
+    "empty_host_hours_counted_as_true_negatives": false
+  },
+  "preprocessing": {
+    "normalization": "wetd.dedale_adapter",
+    "deduplication_policy": "WETD-DEDUP-001",
+    "label_independent_deduplication": true,
+    "conflicting_identity_action": "abort",
+    "raw_data_modification_allowed": false,
+    "event_order": ["timestamp_utc", "computer_casefold", "record_id"]
+  },
+  "ground_truth": {
+    "primary_profile": "class_1",
+    "sensitivity_profile": "class_1_and_2",
+    "positive_unit_definition": "at_least_one_profile_labelled_event_within_the_unit",
+    "negative_unit_definition": "nonempty_unit_from_documented_negative_control_period",
+    "negative_individual_benign_status_verified": false,
+    "unlabelled_attack_period_unit": "unknown",
+    "strict_profile_class_2_only_unit": "unknown",
+    "unknown_units_in_binary_metrics": false,
+    "unknown_units_in_alert_volume_analysis": true,
+    "strict_published_event_labels": 6723,
+    "extended_published_event_labels": 6760,
+    "strict_published_process_groups": 85,
+    "extended_published_process_groups": 122,
+    "positive_process_hour_count": null,
+    "negative_process_hour_count": null,
+    "unknown_process_hour_count": null,
+    "labels_recomputed_after_telemetry_loss": false
+  },
+  "detectors": {
+    "baseline": {
+      "method": "single_event",
+      "decision": "at_least_one_attributed_alert"
+    },
+    "correlation": {
+      "method": "multi_event",
+      "decision": "at_least_one_attributed_correlation_alert",
+      "primary_window_seconds": 30,
+      "minimum_distinct_rules": 2
+    },
+    "identical_baseline_rules_required": true,
+    "identical_input_required": true,
+    "ruleset_status": "pending_independent_design",
+    "correlation_positive_subset_of_baseline_positive": true
+  },
+  "research_questions": [
+    {
+      "id": "RQ1",
+      "question": "How much does temporal event correlation reduce false-positive decisions relative to single-event matching?"
+    },
+    {
+      "id": "RQ2",
+      "question": "What detection effectiveness trade-offs result from applying temporal correlation?"
+    },
+    {
+      "id": "RQ3",
+      "question": "How does the correlation window affect detection effectiveness?"
+    },
+    {
+      "id": "RQ4",
+      "question": "How sensitive are both detection methods to simulated telemetry loss?"
+    },
+    {
+      "id": "RQ5",
+      "question": "What computational and detection-latency costs are associated with temporal correlation?"
+    }
+  ],
+  "experiments": {
+    "EXP-01": {
+      "name": "primary_paired_comparison",
+      "ground_truth_profile": "class_1",
+      "correlation_window_seconds": 30
+    },
+    "EXP-02": {
+      "name": "temporal_window_sensitivity",
+      "window_seconds": [5, 15, 30, 60, 120],
+      "held_out_optimal_window_selection_allowed": false
+    },
+    "EXP-03": {
+      "name": "simulated_telemetry_loss",
+      "loss_percentages": [0, 5, 10, 20, 30, 50],
+      "sampling_model": "uniform_event_removal",
+      "random_seeds": [42, 73, 101, 137, 211, 307, 401, 503, 601, 701],
+      "paired_telemetry_masks_required": true,
+      "original_evaluation_units_preserved": true,
+      "fully_removed_unit_policy": "no_detection",
+      "ground_truth_preserved": true,
+      "real_world_missingness_assumed_random": false
+    },
+    "EXP-04": {
+      "name": "ground_truth_sensitivity",
+      "profiles": ["class_1", "class_1_and_2"]
+    },
+    "EXP-05": {
+      "name": "stratified_analysis",
+      "stratification_fields": [
+        "computer",
+        "utc_date",
+        "utc_hour",
+        "weekday_weekend"
+      ]
+    },
+    "EXP-06": {
+      "name": "computational_efficiency",
+      "measurements": [
+        "wall_time_seconds",
+        "cpu_time_seconds",
+        "peak_rss_bytes",
+        "events_per_second",
+        "first_detection_timestamp",
+        "delay_from_first_observed_event",
+        "offset_from_first_labelled_event"
+      ],
+      "fresh_process_per_measurement": true,
+      "alternating_detector_order": true,
+      "paired_repetitions": 10
+    }
+  },
+  "metrics": {
+    "primary": [
+      "false_positive_rate",
+      "recall",
+      "absolute_fpr_reduction",
+      "absolute_recall_loss"
+    ],
+    "secondary": [
+      "precision",
+      "f1_score",
+      "matthews_correlation_coefficient",
+      "specificity",
+      "alert_volume_reduction",
+      "paired_decision_disagreements"
+    ],
+    "confusion_matrix": ["tp", "tn", "fp", "fn"],
+    "undefined_metric_policy": "null",
+    "precision_is_cohort_conditional": true,
+    "population_precision_claim_allowed": false,
+    "missed_detection_delay_policy": "null_and_report_separately",
+    "latency_comparison_on_common_detected_units": true
+  },
+  "statistical_analysis": {
+    "paired_comparison_required": true,
+    "report_absolute_effect_sizes": true,
+    "report_relative_effect_sizes_when_defined": true,
+    "independent_attack_campaigns_assumed": false,
+    "independent_process_hour_units_assumed": false,
+    "primary_analysis": "descriptive_paired_effects",
+    "naive_independent_unit_significance_tests_allowed": false,
+    "campaign_level_generalization_allowed": false,
+    "uncertainty_estimation_method": "pending_dependency_assessment"
+  },
+  "leakage_controls": {
+    "pilot_and_evaluation_identity_isolation_verified": true,
+    "prior_held_out_label_inventory_exploration_disclosed": true,
+    "prior_held_out_telemetry_quality_analysis_disclosed": true,
+    "held_out_detection_results_observed": false,
+    "held_out_rule_tuning_allowed": false,
+    "held_out_threshold_optimization_allowed": false,
+    "pilot_positive_recall_calibration_available": false,
+    "configuration_freeze_required": true
+  },
+  "limitations": [
+    "Single documented attack campaign.",
+    "Only two target Windows hosts.",
+    "Purposive selection of attack-period hours.",
+    "Fixed-grid negative control sampling.",
+    "Incomplete process histories.",
+    "No correlation across hourly file boundaries.",
+    "Negative labels rely on the documented control period.",
+    "Missing target telemetry in six planned host-hours.",
+    "Limited calibration coverage from one hourly source.",
+    "Network connection events are outside the evaluation scope.",
+    "Simulated uniform event loss may not reflect operational telemetry loss.",
+    "Prior held-out exploration was limited to dataset qualification and aggregate annotation coverage."
+  ],
+  "approval": {
+    "dataset_technical_qualification_complete": true,
+    "evaluation_unit_implementation_complete": false,
+    "research_ruleset_approved": false,
+    "literature_review_complete": false,
+    "pilot_calibration_complete": false,
+    "configuration_frozen": false,
+    "final_evaluation_approved": false
+  }
+}
