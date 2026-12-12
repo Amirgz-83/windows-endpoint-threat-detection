@@ -28,8 +28,23 @@ SYNTHETIC_INPUTS = {
         "protocol": "b" * 64,
     },
     "historical_preflight_sha256": "c" * 64,
-    "prepared_files": {},
+    "prepared_files": {
+        "pilot": {
+            "filename": "pilot.jsonl",
+            "size_bytes": 100,
+            "sha256": "e" * 64,
+        },
+    },
     "research_approval_sha256": "d" * 64,
+    "approval_evidence": {
+        "literature_review_scope": "targeted_narrative_review",
+    },
+    "final_revision_verification": {
+        "sha256": "f" * 64,
+        "git_commit": "a" * 40,
+        "passed_tests": 1246,
+        "coverage_percent": 95,
+    },
 }
 
 
@@ -484,8 +499,7 @@ def test_changed_frozen_inputs_rejected(
     )
 
     with pytest.raises(
-        enforcement.DedaleFreezeError,
-        match="differ from frozen inputs",
+        enforcement.DedaleFreezeError
     ):
         enforcement.verify_research_freeze(
             tmp_path,

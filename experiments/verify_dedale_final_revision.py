@@ -41,7 +41,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 OUTPUT = ROOT / FINAL_REVISION_REPORT_PATH
 
-EXPECTED_TEST_COUNT = 1246
+EXPECTED_TEST_COUNT = 1269
 
 
 def run_command(arguments):

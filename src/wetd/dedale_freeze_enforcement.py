@@ -366,7 +366,7 @@ def collect_freeze_inputs(
             "Execution environment changed"
         )
 
-        return {
+    return {
         "git_commit": git_before.commit,
         "git_dirty": False,
         "environment": environment,
@@ -379,7 +379,91 @@ def collect_freeze_inputs(
         "approval_evidence": approval_evidence,
         "final_revision_verification": final_revision,
     }
+def validate_freeze_inputs(inputs: dict) -> None:
+    """Reject missing or malformed freeze input collections."""
+    if not isinstance(inputs, dict):
+        raise DedaleFreezeError(
+            "Freeze inputs must be a dictionary"
+        )
 
+    expected_keys = {
+        "git_commit",
+        "git_dirty",
+        "environment",
+        "prerequisite_fingerprints",
+        "historical_preflight_sha256",
+        "prepared_files",
+        "research_approval_sha256",
+        "approval_evidence",
+        "final_revision_verification",
+    }
+
+    if set(inputs) != expected_keys:
+        raise DedaleFreezeError(
+            "Invalid freeze input inventory"
+        )
+
+    commit = inputs["git_commit"]
+
+    require_checks({
+        "valid_git_commit": (
+            isinstance(commit, str)
+            and len(commit) == 40
+            and all(
+                character in "0123456789abcdef"
+                for character in commit
+            )
+        ),
+        "clean_frozen_git_state": (
+            inputs["git_dirty"] is False
+        ),
+        "valid_environment_object": (
+            isinstance(inputs["environment"], dict)
+            and bool(inputs["environment"])
+        ),
+        "valid_prerequisite_object": (
+            isinstance(
+                inputs["prerequisite_fingerprints"],
+                dict,
+            )
+            and bool(inputs["prerequisite_fingerprints"])
+        ),
+        "valid_prepared_files_object": (
+            isinstance(inputs["prepared_files"], dict)
+            and bool(inputs["prepared_files"])
+        ),
+        "valid_approval_evidence_object": (
+            isinstance(inputs["approval_evidence"], dict)
+            and bool(inputs["approval_evidence"])
+        ),
+        "valid_final_revision_object": (
+            isinstance(
+                inputs["final_revision_verification"],
+                dict,
+            )
+            and bool(inputs["final_revision_verification"])
+        ),
+    })
+
+    validate_sha256(
+        inputs["historical_preflight_sha256"]
+    )
+
+    validate_sha256(
+        inputs["research_approval_sha256"]
+    )
+
+    revision = inputs["final_revision_verification"]
+
+    validate_sha256(
+        revision.get("sha256")
+    )
+
+    require_checks({
+        "final_revision_commit_matches": (
+            revision.get("git_commit") == commit
+        ),
+    })
 
 def create_research_freeze(
     root: Path,
@@ -395,6 +479,8 @@ def create_research_freeze(
         )
 
     inputs = collect_freeze_inputs(root)
+
+    validate_freeze_inputs(inputs)
 
     record = {
         "schema_version": 1,
@@ -461,9 +547,15 @@ def verify_research_freeze(
         ),
     })
 
+    frozen_inputs = record.get("inputs")
+
+    validate_freeze_inputs(frozen_inputs)
+
     current_inputs = collect_freeze_inputs(root)
 
-    if record.get("inputs") != current_inputs:
+    validate_freeze_inputs(current_inputs)
+
+    if frozen_inputs != current_inputs:
         raise DedaleFreezeError(
             "Current inputs differ from frozen inputs"
         )
