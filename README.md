@@ -8,7 +8,7 @@
 
 WETD is a defensive research prototype that compares single-event behavioral detection with a restrictive temporal correlation design using recorded Windows Sysmon telemetry. It is not a production EDR system. The final study uses offline replay; no live malware execution is required.
 
-**Status:** Milestones 1 and 2 completed. Milestone 3 experimental execution, internal evidence validation and scientific consolidation completed; documentation review and academic archive synchronization are in progress. Independent replication and peer review have not been performed. Milestone 4 (academic report and reviewed reproducibility release) remains outstanding.
+**Status:** Research implementation, experimental evaluation, internal evidence validation and author-approved academic reporting completed. [WETD Research Artifacts v1.0](https://github.com/Amirgz-83/windows-endpoint-threat-detection/releases/tag/wetd-research-artifacts-v1.0) was released on 13 December 2026. Final academic archive synchronization and access checks are separate from release publication. Independent replication and peer review have not been performed. The software version remains 0.1.0.
 
 ## Main findings
 
@@ -126,7 +126,24 @@ Accepted freeze SHA-256: `58a6322d8ca7024236e0941bfe01243e5b65556ca576b70b776ecd
 
 Consolidated results SHA-256: `2d85cf1557a5b0bea0b39afac23cac2d7eab891d6f9a357ba18334e58d0a09ef`
 
-The benchmark required a separately registered Windows compatibility adapter introduced after the detection experiments and before any benchmark measurement was accepted. The experimental tag alone is insufficient to reproduce that benchmark. Original freeze records and both execution incidents are preserved. See the [reproducibility document](docs/research/reproducibility.md) for fingerprints, prerequisites and limitations. The complete public reproduction package remains pending; cloning the repository does not retrieve the restricted data or adapter. Do not overwrite accepted historical evidence.
+The benchmark required a separately registered Windows compatibility adapter introduced after the detection experiments and before any benchmark measurement was accepted. The experimental tag alone is insufficient to reproduce that benchmark. Original freeze records and both execution incidents are preserved. See the [reproducibility document](docs/research/reproducibility.md) for fingerprints, prerequisites and limitations. The [curated research artifact release](https://github.com/Amirgz-83/windows-endpoint-threat-detection/releases/tag/wetd-research-artifacts-v1.0) provides historical analysis utilities, configurations, aggregate statistics, an MIT software license, academic documentation and verification tools. It supports aggregate statistical reconstruction, not independent end-to-end experimental replication. Cloning the repository does not retrieve restricted data or private execution evidence. Historical documentation and pre-execution flags remain unchanged. Do not overwrite accepted historical evidence.
+
+## Research artifact release
+
+[WETD Research Artifacts v1.0](https://github.com/Amirgz-83/windows-endpoint-threat-detection/releases/tag/wetd-research-artifacts-v1.0) is a research-artifact release, not a software v1.0.0 release. The release tag `wetd-research-artifacts-v1.0` references the documentation revision `c7415f21d88441b758c76abf9863cf37aa22dab7`; the historical experiment remains at `ac6c71477afc5bf35fc7cfd6680cacc754104060` (`wetd-experiment-v1.0`).
+
+| Artifact | Version / purpose |
+|---|---|
+| `WETD_Research_Report_v1.0.pdf` | Author-approved independent research report (WETD-REPORT-001) |
+| `WETD_Final_Research_Protocol_v1.0.pdf` | Retrospective documentation of the executed protocol |
+| `WETD_Reproducibility_Package_v1.0.zip` | Curated aggregate reconstruction and provenance |
+| `WETD_Research_Poster_v1.0.pdf` | Academic poster |
+| `WETD_Personal_Research_Summary_v1.0.pdf` | One-page academic summary |
+| `SHA256SUMS.txt` | Release asset integrity checks |
+
+Reproducibility archive SHA-256: `fc47a3fb9602448f46b3f26277ef52523edbc07a1d271444ccc7e64f3c278ecc`.
+
+Access depends on repository and archive sharing permissions. The release does not establish peer review, full independent replication, or production readiness.
 
 ## Interpretation and limitations
 
@@ -134,7 +151,7 @@ The results apply to the selected DEDALE population, two endpoints, two event fa
 
 ## Academic documentation
 
-The [Google Drive academic research archive](https://drive.google.com/drive/folders/1vcCu7sao8M2fW5ifkm5WlCWDy2no5Z76?usp=sharing) complements this [GitHub technical repository](https://github.com/Amirgz-83/windows-endpoint-threat-detection). At milestone closure, the academic index will record document identifiers and versions, the experimental tag and commit, the actual documentation revision, and the evidence identifier. The index and academic document links must be checked against the corresponding committed GitHub files. Both platforms are aligned at defined milestones; synchronization is manual and remains subject to access and disclosure review. Raw telemetry and individual outcome or worker identity records remain restricted.
+The [Google Drive academic research archive](https://drive.google.com/drive/folders/1vcCu7sao8M2fW5ifkm5WlCWDy2no5Z76?usp=sharing) complements this [GitHub technical repository](https://github.com/Amirgz-83/windows-endpoint-threat-detection). The Milestone 4 academic index records document identifiers and versions, the experimental tag and commit, the release source revision, and the evidence identifier. The [main academic portfolio](https://drive.google.com/drive/folders/1TVQPGc762U7eifwYbsXaxr45KKrOTgXE) provides navigation to the study alongside the other research projects. The index and academic document links must be checked against the corresponding committed GitHub files. Both platforms are aligned at defined milestones; synchronization is manual and remains subject to access and disclosure review. Raw telemetry and individual outcome or worker identity records remain restricted.
 
 ## Dataset attribution and license
 
